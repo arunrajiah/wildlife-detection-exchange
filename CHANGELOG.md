@@ -16,6 +16,8 @@ Consumers that only read v0.1 fields keep working: no v0.1 field was removed, re
 
 ## 0.5 (4 December 2026)
 
+- DOI 10.5281/zenodo.24840330.
+
 - `group`: ties events from the same camera-trap sequence, visit, track or bout together (`groupId`, optional `type`), scoped to one deployment of one producing system, with counting, ordering and review rules (SPEC section 3.1). Issue 1, asked for from baited underwater video and drone work.
 - Darwin Core: a grouped event maps to `dwc:eventID` `<deploymentId>/<groupId>` with the deployment as `dwc:parentEventID`; Camtrap DP takes the group as `observations.eventID`.
 - `examples/camera-trap-sequence.json`: one burst with two chital images and a dhole, as three events in one sequence.
