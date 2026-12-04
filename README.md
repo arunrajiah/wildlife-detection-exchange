@@ -8,7 +8,7 @@ Part of [Wildlife Network](https://wlnw.org), which maintains it. The format is 
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22200864.svg)](https://doi.org/10.5281/zenodo.22200864)
 
-**Status: v0.4 (released 26 November 2026, still a draft ahead of v1.0)** (v0.2 added an optional model pipeline, image regions and a device health record; v0.3 added human observations; v0.4 adds a dataset block for credit. Every earlier event stays valid; see [CHANGELOG.md](CHANGELOG.md)). Cite all versions via DOI 10.5281/zenodo.22200864; the v0.4 release is 10.5281/zenodo.24548567 and the v0.1 release is 10.5281/zenodo.22200865.
+**Status: v0.5 (released 4 December 2026, still a draft ahead of v1.0)** (v0.2 added an optional model pipeline, image regions and a device health record; v0.3 added human observations; v0.4 added a dataset block for credit; v0.5 adds a group for camera-trap sequences, visits, tracks and bouts. Every earlier event stays valid; see [CHANGELOG.md](CHANGELOG.md)). Cite all versions via DOI 10.5281/zenodo.22200864; the v0.4 release is 10.5281/zenodo.24548567 and the v0.1 release is 10.5281/zenodo.22200865.
 
 > Part of an open wildlife toolkit. Not sure this is the project you need? See [which project to use](#part-of-an-open-wildlife-toolkit).
 
@@ -33,17 +33,17 @@ WDX is a small JSON format for a single machine detection event, plus an NDJSON 
 
 - **Not a replacement for Camtrap DP.** Camtrap DP is the TDWG-managed standard for packaging complete camera trap studies (deployments, media, observations) and is the right format for institutional archiving and GBIF publication of such studies. WDX is the event-level wire format upstream of it; a WDX stream from a camera trap can be aggregated into a Camtrap DP package.
 - **Not a media archive format.** WDX references media by URL or filename and hash; it does not carry audio or images.
-- **Not a claim of authority.** This is a v0.4 draft by a maintainer of several of the tools involved, published to have something concrete to align on. Field names and structures are expected to change with community input.
+- **Not a claim of authority.** This is a v0.5 draft by a maintainer of several of the tools involved, published to have something concrete to align on. Field names and structures are expected to change with community input.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| SPEC.md | The v0.4 specification (every v0.1, v0.2 and v0.3 event stays valid) |
-| schema/detection-event.schema.json | JSON Schema (draft 2020-12) for a single detection event, v0.1 to v0.4 |
+| SPEC.md | The v0.5 specification (every v0.1 to v0.4 event stays valid) |
+| schema/detection-event.schema.json | JSON Schema (draft 2020-12) for a single detection event, v0.1 to v0.5 |
 | schema/device-status.schema.json | JSON Schema for a device health report (added in v0.2, unchanged since) |
 | MAPPING-DARWIN-CORE.md | Field-by-field mapping to Darwin Core, plus export notes for GBIF and Camtrap DP |
-| examples/ | Real-shaped example events from BirdNET-Pi, a Perch pipeline (wildecho-api), SpeciesNet Studio, a camera-trap model pipeline, a human sighting, a dataset upload (v0.4), a device status report, and an NDJSON batch (`batch.wdx.ndjson`: BirdNET-Go and camera-trap events, with a later re-emit of one event after review, as SPEC section 9 describes). Older examples keep their original `wdx` version on purpose, to show they still validate. |
+| examples/ | Real-shaped example events from BirdNET-Pi, a Perch pipeline (wildecho-api), SpeciesNet Studio, a camera-trap model pipeline, a human sighting, a dataset upload (v0.4), a camera-trap sequence (v0.5), a device status report, and an NDJSON batch (`batch.wdx.ndjson`: BirdNET-Go and camera-trap events, with a later re-emit of one event after review, as SPEC section 9 describes). Older examples keep their original `wdx` version on purpose, to show they still validate. |
 | CITATION.cff | Citation metadata |
 | scripts/validate-examples.mjs | `npm install && npm test` validates every example, and the v0.1.0 release examples in tests/v0.1, against the schemas |
 

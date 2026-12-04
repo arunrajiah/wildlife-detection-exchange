@@ -2,7 +2,7 @@
 
 ## Upgrading from v0.1
 
-Nothing breaks. Every v0.1 event is valid under the v0.4 schema unchanged, and consumers SHOULD accept any 0.x event.
+Nothing breaks. Every v0.1 event is valid under the v0.5 schema unchanged, and consumers SHOULD accept any 0.x event.
 
 To use the newer fields, set `"wdx"` to the version that introduced the newest field you send (for example `"0.4"` when you send `dataset`), then add what you need:
 
@@ -10,10 +10,11 @@ To use the newer fields, set `"wdx"` to the version that introduced the newest f
 - **Device health (v0.2):** send battery, storage and backlog as a separate `device-status` record (`schema/device-status.schema.json`). It is never a detection.
 - **Human sightings and relayed data (v0.3):** set `detection.observationMethod` to `"human"` and leave out `confidence` and `classifier` rather than inventing them. When relaying from a system that hides the model score, leave out `confidence`. Use `source.occurrenceId` with `source.institutionCode` so receivers can merge the same occurrence from two aggregators.
 - **Credit (v0.4):** add a `dataset` block (`datasetId` at least) so the dataset's title, rights holder, people and citation travel with every event.
+- **Bursts, visits, tracks and bouts (v0.5):** give events from one camera-trap sequence, visit, track or bout the same `group.groupId` (unique within the deployment) so receivers count each species once per group.
 
 Consumers that only read v0.1 fields keep working: no v0.1 field was removed, renamed or given a new meaning. The one relaxation is that `confidence` (any event, v0.3) and `classifier` (human observations only, v0.3) may be missing, so code that reads them must handle their absence.
 
-## 0.5 (proposed, not released)
+## 0.5 (4 December 2026)
 
 - `group`: ties events from the same camera-trap sequence, visit, track or bout together (`groupId`, optional `type`), scoped to one deployment of one producing system, with counting, ordering and review rules (SPEC section 3.1). Issue 1, asked for from baited underwater video and drone work.
 - Darwin Core: a grouped event maps to `dwc:eventID` `<deploymentId>/<groupId>` with the deployment as `dwc:parentEventID`; Camtrap DP takes the group as `observations.eventID`.

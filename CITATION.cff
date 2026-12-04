@@ -7,12 +7,12 @@ authors:
     given-names: "Arun"
     city: "Chennai"
     country: "IN"
-version: "0.4"
+version: "0.5"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.22200864"
     description: "Concept DOI covering all versions"
-date-released: "2026-11-26"
+date-released: "2026-12-04"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/arunrajiah/wildlife-detection-exchange"
 keywords:
@@ -32,7 +32,7 @@ abstract: >
   location, time, classifier identity and version, confidence, media reference
   and human review status, and maps field by field to Darwin Core so that any
   WDX stream can be exported as a standard occurrence dataset with
-  basisOfRecord MachineObservation and published to GBIF. Version 0.4 adds
-  human observations (v0.3), an optional model pipeline and image regions
-  (v0.2) and a dataset block for credit (v0.4); every earlier event stays
-  valid. It remains a draft ahead of v1.0.
+  basisOfRecord MachineObservation and published to GBIF. Version 0.5 adds
+  a group for camera-trap sequences, visits, tracks and bouts (v0.5), a
+  dataset block for credit (v0.4), human observations (v0.3), and an optional
+  model pipeline and image regions (v0.2); every earlier event stays valid. It remains a draft ahead of v1.0.

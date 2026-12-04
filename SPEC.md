@@ -1,6 +1,6 @@
-# Wildlife Detection Exchange (WDX) Specification, v0.4
+# Wildlife Detection Exchange (WDX) Specification, v0.5
 
-Version: 0.4 (November 2026), with the proposed v0.5 `group` (section 3.1). Every v0.1, v0.2 and v0.3 event remains valid under this version.
+Version: 0.5 (December 2026). Every v0.1, v0.2, v0.3 and v0.4 event remains valid under this version.
 
 Status: draft proposal. This version is published to anchor discussion and reference implementations; breaking changes are expected before v1.0.
 
@@ -26,7 +26,7 @@ Producers MUST include the `wdx` version field in every event. Consumers MUST ig
 
 | Field | Type | Req | Description |
 |---|---|---|---|
-| `wdx` | string | MUST | Spec version this event conforms to: `"0.1"`, `"0.2"`, `"0.3"` or `"0.4"`. |
+| `wdx` | string | MUST | Spec version this event conforms to: `"0.1"`, `"0.2"`, `"0.3"`, `"0.4"` or `"0.5"`. |
 | `eventId` | string | MUST | Globally unique, stable identifier for this detection event. UUIDv4 RECOMMENDED. Re-emitting the same detection MUST reuse the same `eventId`. |
 | `eventStart` | string | MUST | Start of the detection window, ISO 8601 with numeric UTC offset (e.g. `2026-08-25T06:14:03+05:30`). Local offset SHOULD be preserved rather than normalised to Z. |
 | `eventEnd` | string | MAY | End of the detection window, same format. Omit for instantaneous events. |
@@ -37,9 +37,9 @@ Producers MUST include the `wdx` version field in every event. Consumers MUST ig
 | `source` | object | MUST | Producing system and its local record id. See section 8. |
 | `license` | string | MAY | SPDX identifier or URL for the data license of this event, e.g. `CC0-1.0`. If omitted, the license is whatever the stream's publisher declares out of band. |
 | `dataset` | object | MAY | *v0.4.* The dataset the event belongs to, so every copy of the event carries its credit. See section 8.1. |
-| `group` | object | MAY | *v0.5, proposed.* Ties this event to other events from the same burst, visit, track or bout. See section 3.1. |
+| `group` | object | MAY | *v0.5.* Ties this event to other events from the same burst, visit, track or bout. See section 3.1. |
 
-### 3.1 `group` (v0.5, proposed)
+### 3.1 `group` (v0.5)
 
 Many pipelines emit several events for what a person would call one sighting: each image of a camera-trap burst, each time an animal re-enters a baited underwater video, each frame range of a tracked animal, each call in a bout. `group` says that these events belong together, so a consumer can count, review and display them as one.
 
@@ -195,4 +195,4 @@ A device MAY send health reports as a separate record type, validated by `schema
 
 ## 11. Versioning
 
-The `wdx` field carries the spec version: `"0.1"`, `"0.2"`, `"0.3"` or `"0.4"`. Version 0.2 only adds optional fields (`detection.pipeline`, `media.region`), so every v0.1 event is also valid under the v0.2 schema. Version 0.3 adds optional fields (`detection.observationMethod`, `detection.individualCount`, `source.provider`, `source.trusted`, `source.providerUrl`, `source.occurrenceId`, `source.institutionCode`), the `order` rank, and relaxes `confidence` (omitted when the relaying system has none) and, for human observations, `classifier`, so every v0.1 and v0.2 event is valid under the v0.3 schema. A v0.3 human observation without `confidence` is not valid under the v0.2 schema, which is why it carries `"wdx": "0.3"`. Version 0.4 adds only the optional `dataset` object, so every earlier event is valid under the v0.4 schema. See CHANGELOG.md. Within 0.x, breaking changes MAY occur at each minor version. From 1.0, breaking changes require a major version. Consumers SHOULD accept any 0.x event on a best-effort basis.
+The `wdx` field carries the spec version: `"0.1"`, `"0.2"`, `"0.3"`, `"0.4"` or `"0.5"`. Version 0.2 only adds optional fields (`detection.pipeline`, `media.region`), so every v0.1 event is also valid under the v0.2 schema. Version 0.3 adds optional fields (`detection.observationMethod`, `detection.individualCount`, `source.provider`, `source.trusted`, `source.providerUrl`, `source.occurrenceId`, `source.institutionCode`), the `order` rank, and relaxes `confidence` (omitted when the relaying system has none) and, for human observations, `classifier`, so every v0.1 and v0.2 event is valid under the v0.3 schema. A v0.3 human observation without `confidence` is not valid under the v0.2 schema, which is why it carries `"wdx": "0.3"`. Version 0.4 adds only the optional `dataset` object, so every earlier event is valid under the v0.4 schema. Version 0.5 adds only the optional `group` object, so every earlier event is valid under the v0.5 schema. See CHANGELOG.md. Within 0.x, breaking changes MAY occur at each minor version. From 1.0, breaking changes require a major version. Consumers SHOULD accept any 0.x event on a best-effort basis.
