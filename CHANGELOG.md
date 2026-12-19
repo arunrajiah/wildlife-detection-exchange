@@ -14,6 +14,10 @@ To use the newer fields, set `"wdx"` to the version that introduced the newest f
 
 Consumers that only read v0.1 fields keep working: no v0.1 field was removed, renamed or given a new meaning. The one relaxation is that `confidence` (any event, v0.3) and `classifier` (human observations only, v0.3) may be missing, so code that reads them must handle their absence.
 
+## Unreleased
+
+- Schema now enforces the SPEC section 5 rule: a `detection` without `scientificName` must have `taxonRank` `"unranked"`. Before, such an event validated with the default rank `species`. Every example and every v0.1.0 release example still validates. Issue 5.
+
 ## 0.5 (4 December 2026)
 
 - DOI 10.5281/zenodo.24840330.
