@@ -45,6 +45,13 @@
       "if": { "required": ["observationMethod"], "properties": { "observationMethod": { "const": "human" } } },
       "then": {},
       "else": { "required": ["classifier"] },
+      "allOf": [
+        {
+          "$comment": "SPEC section 5: scientificName may be omitted only when the classifier emits no taxon, and then taxonRank MUST be \"unranked\".",
+          "if": { "not": { "required": ["scientificName"] } },
+          "then": { "required": ["taxonRank"], "properties": { "taxonRank": { "const": "unranked" } } }
+        }
+      ],
       "properties": {
         "observationMethod": {
           "type": "string",

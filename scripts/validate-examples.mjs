@@ -66,6 +66,19 @@ const noId = { ...read("examples/birdnet-pi.json"), wdx: "0.5", group: { type: "
 if (event(noId)) { failed++; console.log("FAIL  a group without groupId was accepted"); }
 else console.log("ok    a group without groupId is rejected");
 
+// SPEC section 5: without scientificName, taxonRank must be given and be "unranked".
+const base = read("examples/birdnet-pi.json");
+const { scientificName: _omit, ...noName } = base.detection;
+for (const [label, det, ok] of [
+  ["no scientificName and no taxonRank", { ...noName, taxonRank: undefined }, false],
+  ["no scientificName with taxonRank species", { ...noName, taxonRank: "species" }, false],
+  ["no scientificName with taxonRank unranked", { ...noName, taxonRank: "unranked", vernacularName: "animal" }, true],
+]) {
+  const d = JSON.parse(JSON.stringify(det));
+  if (event({ ...base, detection: d }) === ok) console.log(`ok    ${label} is ${ok ? "accepted" : "rejected"}`);
+  else { failed++; console.log(`FAIL  ${label} was ${ok ? "rejected" : "accepted"}`); }
+}
+
 if (!versions.has("0.1")) { failed++; console.log("FAIL  no v0.1 example in examples/"); }
 const enumVersions = read("schema/detection-event.schema.json").properties.wdx.enum;
 const current = enumVersions[enumVersions.length - 1];
